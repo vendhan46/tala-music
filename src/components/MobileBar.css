@@ -1,0 +1,31 @@
+.mobile-bar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .mobile-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 30;
+    display: flex;
+    gap: var(--s-2);
+    padding: 8px;
+    border: var(--border);
+    border-radius: var(--r-pill);
+    background: var(--lemon);
+    box-shadow: var(--pop);
+  }
+  .mobile-bar .btn {
+    box-shadow: none;
+    min-height: 46px;
+  }
+  .mobile-bar .btn--white {
+    width: 46px;
+    padding: 0;
+  }
+  body {
+    padding-bottom: 84px;
+  }
+}

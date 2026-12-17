@@ -1,0 +1,125 @@
+.fees {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.on-ink .card {
+  --pop: 4px 4px 0 var(--lemon);
+  box-shadow: var(--pop);
+}
+
+.fees__formats {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.fees__format {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s-4);
+  row-gap: 2px;
+  padding: var(--s-5);
+  text-align: left;
+  transition: transform 0.18s var(--ease), background-color 0.18s;
+}
+
+.fees__format > :not(.fees__radio) {
+  grid-column: 2;
+}
+
+.fees__format .label {
+  margin-top: var(--s-2);
+}
+
+.fees__format:hover {
+  transform: translate(-2px, -2px);
+}
+
+.fees__format[aria-checked='true'] {
+  background: var(--lemon);
+}
+
+.fees__radio {
+  grid-row: 1 / span 3;
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.fees__format[aria-checked='true'] .fees__radio {
+  background: radial-gradient(circle, var(--ink) 0 5px, var(--white) 6px);
+}
+
+.fees__calc {
+  display: grid;
+  gap: var(--s-4);
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.fees__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.fees__row .segmented button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.fees__price {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-5);
+  border-block: var(--border);
+  overflow: hidden;
+}
+
+.fees__total {
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  color: var(--cobalt);
+}
+
+.fees__save {
+  color: var(--ink);
+}
+
+.fees__perks {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.fees__perks li {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  font-size: var(--fs-small);
+}
+
+.fees__perks svg {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 1.5px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.fees__note {
+  margin-top: var(--s-5);
+  color: #b8bccb;
+}
+
+@media (max-width: 900px) {
+  .fees {
+    grid-template-columns: 1fr;
+  }
+}

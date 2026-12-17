@@ -1,0 +1,118 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--nav-h);
+  background: var(--paper);
+  border-bottom: var(--bw) solid transparent;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nav.is-scrolled {
+  border-bottom-color: var(--ink);
+  background: rgba(244, 245, 247, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.nav__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+
+.nav__links {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: var(--border);
+  border-radius: var(--r-pill);
+  background: var(--white);
+}
+
+.nav__links a {
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.nav__links a:hover {
+  background: var(--cobalt-soft);
+}
+
+.nav__links a.is-active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.nav__burger {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .nav__links {
+    display: none;
+  }
+  .nav__burger {
+    display: inline-grid;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav__cta {
+    display: none;
+  }
+}
+
+.nav-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.nav-sheet__top {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-sheet__links {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: var(--s-2);
+  padding-block: var(--s-6);
+}
+
+.nav-sheet__links a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-block: var(--s-2);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 8vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.nav-sheet__links .label {
+  color: var(--lemon);
+}
+
+.nav-sheet__foot {
+  padding-bottom: var(--s-6);
+}

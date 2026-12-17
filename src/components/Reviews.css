@@ -1,0 +1,71 @@
+.reviews {
+  display: grid;
+  gap: var(--s-6);
+  padding: clamp(28px, 5vw, 64px);
+  background: var(--bubble);
+  box-shadow: var(--pop-lg);
+}
+
+.reviews__icon {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.reviews__stage {
+  min-height: 220px;
+}
+
+.reviews__quote {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: pretty;
+  max-width: 30ch;
+}
+
+.reviews figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--s-5);
+}
+
+.reviews figcaption .muted {
+  color: var(--ink-soft);
+}
+
+.reviews__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.reviews__dots {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.reviews__dots button {
+  width: 14px;
+  height: 14px;
+  border: var(--border);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  transition: width 0.3s var(--ease), background-color 0.2s;
+}
+
+.reviews__dots button.is-on {
+  width: 40px;
+  background: var(--ink);
+}
+
+.reviews__arrows {
+  display: flex;
+  gap: var(--s-2);
+}

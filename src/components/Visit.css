@@ -1,0 +1,147 @@
+.visit {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.9fr;
+  gap: var(--s-5);
+}
+
+.visit__map {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.visit__map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.visit__pin {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-30%);
+}
+
+.visit__info,
+.visit__events {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.visit__status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--fs-small);
+}
+
+.visit__address {
+  display: flex;
+  gap: var(--s-3);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.visit__address svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.visit__hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.visit__hours th {
+  text-align: left;
+  font-weight: 500;
+}
+
+.visit__hours td {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.visit__hours th,
+.visit__hours td {
+  padding: 6px 8px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.visit__hours .is-today th,
+.visit__hours .is-today td {
+  background: var(--lemon);
+  font-weight: 700;
+}
+
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.visit__events ul {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.visit__events li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  padding-bottom: var(--s-3);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.visit__events li .display {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border: var(--border);
+  border-radius: var(--r-sm);
+  background: var(--cobalt);
+  color: var(--white);
+  font-size: 1.35rem;
+}
+
+.visit__events li strong {
+  display: block;
+}
+
+.visit__events li .muted {
+  font-size: 0.8125rem;
+}
+
+.visit__events > .muted {
+  font-size: var(--fs-small);
+}
+
+.visit__events .btn {
+  justify-self: start;
+}
+
+@media (max-width: 1080px) {
+  .visit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visit__map {
+    grid-column: 1 / -1;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 700px) {
+  .visit {
+    grid-template-columns: 1fr;
+  }
+}

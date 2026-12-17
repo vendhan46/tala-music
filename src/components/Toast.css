@@ -1,0 +1,34 @@
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 90;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 12px 20px;
+  border: var(--border);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 4px 4px 0 var(--lemon);
+  white-space: nowrap;
+}
+
+.toast svg {
+  width: 18px;
+  height: 18px;
+  color: var(--mint);
+}
+
+@media (max-width: 720px) {
+  .toast-region {
+    bottom: 96px;
+  }
+}

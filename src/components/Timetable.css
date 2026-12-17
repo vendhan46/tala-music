@@ -1,0 +1,181 @@
+.tt__controls {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.tt__days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.tt__day {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: var(--s-3) var(--s-4);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  text-align: left;
+  transition: background-color 0.18s, transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.tt__day:hover {
+  background: var(--cobalt-soft);
+}
+
+.tt__day[aria-selected='true'] {
+  background: var(--cobalt);
+  color: var(--white);
+  box-shadow: var(--pop);
+  transform: translate(-2px, -2px);
+}
+
+.tt__day-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.tt__today {
+  position: absolute;
+  top: -11px;
+  right: 10px;
+  color: var(--ink);
+}
+
+.tt__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.tt__select {
+  min-width: 240px;
+}
+
+.tt__select select {
+  min-height: 46px;
+  border-radius: var(--r-pill);
+  padding-inline: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tt__list {
+  display: grid;
+  border: var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.tt__row {
+  display: grid;
+  grid-template-columns: 120px 10px minmax(0, 1fr) 150px auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  transition: background-color 0.15s;
+}
+
+.tt__row + .tt__row {
+  border-top: 1.5px solid var(--line);
+}
+
+.tt__row:hover {
+  background: #fbfbf4;
+}
+
+.tt__row.is-full {
+  color: var(--muted);
+}
+
+.tt__time {
+  display: grid;
+  gap: 2px;
+}
+
+.tt__time .display {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.tt__time .label,
+.tt__teacher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tt__time svg,
+.tt__teacher svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tt__swatch {
+  align-self: stretch;
+  width: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-pill);
+}
+
+.tt__what strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.tt__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.tt__teacher {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.tt__seats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .tt__days {
+    display: flex;
+    overflow-x: auto;
+    padding: 12px 6px 8px 2px;
+    scrollbar-width: none;
+  }
+  .tt__day {
+    min-width: 110px;
+  }
+  .tt__row {
+    grid-template-columns: 90px minmax(0, 1fr);
+    grid-template-areas:
+      'time what'
+      'seats btn';
+    gap: var(--s-3);
+  }
+  .tt__swatch {
+    display: none;
+  }
+  .tt__time { grid-area: time; }
+  .tt__what { grid-area: what; }
+  .tt__seats { grid-area: seats; }
+  .tt__row .btn { grid-area: btn; justify-self: end; }
+}
